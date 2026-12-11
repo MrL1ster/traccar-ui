@@ -1,0 +1,128 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ewpTruckShadow" x="28" y="2" width="76" height="124" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="3" dy="5" stdDeviation="3.5" flood-color="#020617" flood-opacity="0.45"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#0f172a" flood-opacity="0.32"/>
+    </filter>
+    <filter id="ewpBoomShadow" x="44" y="34" width="44" height="88" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#020617" flood-opacity="0.42"/>
+    </filter>
+    <linearGradient id="ewpCabBody" x1="46" y1="8" x2="82" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="ewpGlass" x1="48" y1="10" x2="80" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+      <stop offset="28%" stop-color="#1e293b"/>
+      <stop offset="72%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="ewpTrayBody" x1="44" y1="38" x2="84" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="45%" stop-color="#e2e8f0"/>
+      <stop offset="82%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="ewpBoomArm" x1="58" y1="42" x2="70" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="ewpHydraulic" x1="60" y1="48" x2="68" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#ewpTruckShadow)">
+    <!-- Front & Rear Dual Truck Tires -->
+    <rect x="43" y="16" width="4.5" height="14" rx="2" fill="#0f172a"/>
+    <rect x="80.5" y="16" width="4.5" height="14" rx="2" fill="#0f172a"/>
+    <rect x="42.5" y="79" width="5" height="16" rx="2" fill="#0f172a"/>
+    <rect x="80.5" y="79" width="5" height="16" rx="2" fill="#0f172a"/>
+
+    <!-- Wing Mirrors on Slender Truck Brackets -->
+    <path d="M46.5 14L38.5 15.5C37.8 15.8 37.8 18 39 18.4L46.5 17.5Z" fill="#1e293b" stroke="#0f172a" stroke-width="0.9"/>
+    <path d="M81.5 14L89.5 15.5C90.2 15.8 90.2 18 89 18.4L81.5 17.5Z" fill="#1e293b" stroke="#0f172a" stroke-width="0.9"/>
+
+    <!-- Cab-Over Truck Front Cabin (Isuzu / Hino flat-nose profile) -->
+    <path d="M50 8.5C55 7 73 7 78 8.5C80.8 9.6 82 12 82 15.5V34.5C82 35.5 81.2 36 80 36H48C46.8 36 46 35.5 46 34.5V15.5C46 12 47.2 9.6 50 8.5Z" fill="url(#ewpCabBody)" stroke="#475569" stroke-width="1.4"/>
+    <!-- Cab 3D highlight & right bevel -->
+    <path d="M48 15V34" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+    <path d="M78.5 10.5C80.5 11.5 81.5 13 81.5 15.5V35.2H78.5V10.5Z" fill="#94a3b8" fill-opacity="0.4"/>
+
+    <!-- Cab Headlights -->
+    <rect x="48.5" y="8.5" width="6" height="2.2" rx="1" fill="#fef08a"/>
+    <rect x="73.5" y="8.5" width="6" height="2.2" rx="1" fill="#fef08a"/>
+
+    <!-- Wide Curved Cab-Over Windscreen -->
+    <path d="M48.5 13.5C54 11.5 74 11.5 79.5 13.5L77.5 19.8C72.5 18.8 55.5 18.8 50.5 19.8L48.5 13.5Z" fill="url(#ewpGlass)" stroke="#0f172a" stroke-width="1.1"/>
+    <path d="M52 14L60 12.6L56.5 19.2L51.5 19L52 14Z" fill="#ffffff" fill-opacity="0.24"/>
+
+    <!-- Cab Roof Ribs & Amber Safety Lightbar -->
+    <line x1="53" y1="22" x2="53" y2="33.5" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="64" y1="22" x2="64" y2="33.5" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="75" y1="22" x2="75" y2="33.5" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="53" y="25" width="22" height="4.2" rx="2" fill="#f59e0b" stroke="#92400e" stroke-width="0.9"/>
+    <rect x="55" y="26" width="6" height="2" rx="1" fill="#fef3c7"/>
+    <rect x="67" y="26" width="6" height="2" rx="1" fill="#fef3c7"/>
+
+    <!-- Chassis Gap + Stowed Front & Rear Outrigger Stabilizer Pads -->
+    <rect x="47" y="36" width="34" height="3" fill="#1e293b"/>
+    <rect x="43" y="38.5" width="4" height="5" rx="1" fill="#f59e0b" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="81" y="38.5" width="4" height="5" rx="1" fill="#f59e0b" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="43" y="102" width="4" height="5" rx="1" fill="#f59e0b" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="81" y="102" width="4" height="5" rx="1" fill="#f59e0b" stroke="#78350f" stroke-width="0.8"/>
+
+    <!-- Long Aluminum Electrical Service Utility Body / Tray -->
+    <rect x="45" y="39" width="38" height="72" rx="2.5" fill="url(#ewpTrayBody)" stroke="#334155" stroke-width="1.5"/>
+    <!-- Left & Right Tool Locker Boxes -->
+    <rect x="46.2" y="42" width="8.5" height="65" rx="1.2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
+    <rect x="73.3" y="42" width="8.5" height="65" rx="1.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.9"/>
+    <!-- Locker Division Seams -->
+    <line x1="46.5" y1="62" x2="54.5" y2="62" stroke="#94a3b8" stroke-width="0.9"/>
+    <line x1="46.5" y1="84" x2="54.5" y2="84" stroke="#94a3b8" stroke-width="0.9"/>
+    <line x1="73.5" y1="62" x2="81.5" y2="62" stroke="#64748b" stroke-width="0.9"/>
+    <line x1="73.5" y1="84" x2="81.5" y2="84" stroke="#64748b" stroke-width="0.9"/>
+
+    <!-- Recessed Checker-Plate Center Deck -->
+    <rect x="55.5" y="41" width="17" height="67" rx="1" fill="#64748b" stroke="#475569" stroke-width="0.8"/>
+    <!-- Subtle Deck Tread Ribs -->
+    <line x1="56.5" y1="48" x2="71.5" y2="48" stroke="#94a3b8" stroke-width="0.8" opacity="0.55"/>
+    <line x1="56.5" y1="56" x2="71.5" y2="56" stroke="#94a3b8" stroke-width="0.8" opacity="0.55"/>
+    <line x1="56.5" y1="64" x2="71.5" y2="64" stroke="#94a3b8" stroke-width="0.8" opacity="0.55"/>
+    <line x1="56.5" y1="72" x2="71.5" y2="72" stroke="#94a3b8" stroke-width="0.8" opacity="0.55"/>
+
+    <!-- Rear Steel Step & LED Taillights -->
+    <rect x="46" y="109.5" width="8" height="2.4" rx="1" fill="#ef4444"/>
+    <rect x="74" y="109.5" width="8" height="2.4" rx="1" fill="#ef4444"/>
+
+    <!-- Rear-Mounted EWP Turntable Pedestal + Folded Hydraulic Boom + Fiberglass Bucket -->
+    <g filter="url(#ewpBoomShadow)">
+      <!-- Rotating Steel Turntable Pedestal -->
+      <circle cx="64" cy="87" r="9.5" fill="#334155" stroke="#0f172a" stroke-width="1.3"/>
+      <circle cx="64" cy="87" r="5" fill="#64748b"/>
+
+      <!-- Boom Support Rest Bracket behind Cab -->
+      <rect x="58" y="40.5" width="12" height="4.5" rx="1.2" fill="#334155" stroke="#0f172a" stroke-width="0.9"/>
+
+      <!-- Main Folded Insulated Boom Arm (extending from front rest -> turntable -> bucket) -->
+      <rect x="60" y="41.5" width="8" height="49" rx="2" fill="url(#ewpBoomArm)" stroke="#475569" stroke-width="1.2"/>
+      <!-- Hydraulic Cylinder Accent in Safety Yellow/Amber -->
+      <rect x="61.8" y="54" width="4.4" height="26" rx="1.4" fill="url(#ewpHydraulic)" stroke="#92400e" stroke-width="0.8"/>
+      <!-- Upper Knuckle Jib Arm Connecting to Rear Bucket -->
+      <rect x="61.2" y="86" width="5.6" height="21" rx="1.6" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+      <rect x="62.2" y="92" width="3.6" height="10" rx="1" fill="#f59e0b"/>
+
+      <!-- White Fiberglass EWP Operator Bucket / Basket at Rear -->
+      <rect x="53.5" y="104.5" width="21" height="14.5" rx="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+      <rect x="56.5" y="107.2" width="15" height="9" rx="1.8" fill="#cbd5e1" stroke="#64748b" stroke-width="0.9"/>
+      <!-- Inner Bucket Floor Shadow -->
+      <rect x="57.2" y="108" width="13.6" height="3.2" rx="1" fill="#94a3b8" fill-opacity="0.7"/>
+      <!-- Safety Control Lip -->
+      <rect x="58" y="104" width="12" height="2.2" rx="1" fill="#0ea5e9"/>
+    </g>
+  </g>
+</svg>

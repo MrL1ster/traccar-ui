@@ -1,0 +1,1 @@
+import{t as e}from"./Skeleton-DUtqRlvw.js";import{Zr as t,en as n,rn as r}from"./index-C0lTaTOU.js";var i=t(),a=({columns:t,startAction:a,endAction:o,ref:s})=>[...[,,,]].map((c,l)=>(0,i.jsx)(n,{ref:l===0?s:null,children:[...Array(t)].map((n,s)=>{let c=a&&s===0||o&&s===t-1;return(0,i.jsx)(r,{padding:c?`none`:`normal`,children:!c&&(0,i.jsx)(e,{})},-s)})},-l));export{a as t};

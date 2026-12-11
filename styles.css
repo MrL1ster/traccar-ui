@@ -1,0 +1,145 @@
+html, body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #121212;
+  }
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Modern thin scrollbars */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(181, 181, 181, 0.3);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(204, 119, 34, 0.65);
+}
+
+/* Modern floating MapLibre controls (Vision Power theme) */
+.maplibregl-ctrl-group {
+  border-radius: 12px !important;
+  overflow: hidden;
+  border: 1px solid rgba(26, 26, 26, 0.1) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+.maplibregl-ctrl-group button {
+  width: 34px !important;
+  height: 34px !important;
+  transition: background-color 140ms ease;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(26, 26, 26, 0.09) !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: rgba(204, 119, 34, 0.12) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(8px);
+}
+
+.maplibregl-ctrl-scale {
+  border-radius: 6px;
+  border-color: rgba(26, 26, 26, 0.45) !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+  font-size: 10px !important;
+}
+
+[data-theme='dark'] .maplibregl-ctrl-group {
+  border-color: rgba(188, 188, 188, 0.18) !important;
+  background: rgba(24, 24, 24, 0.9) !important;
+  box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.65) !important;
+}
+
+[data-theme='dark'] .maplibregl-ctrl-group button {
+  color: #f5f5f5 !important;
+}
+
+[data-theme='dark'] .maplibregl-ctrl-group button svg {
+  color: #f5f5f5 !important;
+  fill: currentColor;
+}
+
+[data-theme='dark'] .maplibregl-ctrl-group button + button {
+  border-top-color: rgba(188, 188, 188, 0.14) !important;
+}
+
+[data-theme='dark'] .maplibregl-ctrl-group button:hover {
+  background-color: rgba(224, 131, 40, 0.2) !important;
+}
+
+.maplibregl-ctrl-group button[data-map3d-active='true'],
+[data-theme='dark'] .maplibregl-ctrl-group button[data-map3d-active='true'] {
+  background-color: #cc7722 !important;
+  color: #ffffff !important;
+}
+
+.maplibregl-ctrl-group button[data-map3d-active='true']:hover,
+[data-theme='dark'] .maplibregl-ctrl-group button[data-map3d-active='true']:hover {
+  background-color: #e08328 !important;
+  color: #ffffff !important;
+}
+
+[data-theme='dark'] .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon,
+[data-theme='dark'] .maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon,
+[data-theme='dark'] .maplibregl-ctrl-compass .maplibregl-ctrl-icon,
+[data-theme='dark'] .maplibregl-ctrl-geolocate .maplibregl-ctrl-icon {
+  filter: invert(0.92);
+}
+
+[data-theme='dark'] .maplibregl-ctrl-attrib {
+  background: rgba(24, 24, 24, 0.88) !important;
+  color: #b5b5b5 !important;
+}
+
+[data-theme='dark'] .maplibregl-ctrl-attrib a {
+  color: #e08328 !important;
+}
+
+[data-theme='dark'] .maplibregl-ctrl-scale {
+  border-color: rgba(188, 188, 188, 0.45) !important;
+  background-color: rgba(24, 24, 24, 0.88) !important;
+  color: #f5f5f5 !important;
+}
+
+@media print {
+  * {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
