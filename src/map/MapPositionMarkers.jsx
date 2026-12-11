@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { map } from './core/MapView';
 import MapMarkers from './MapMarkers';
 import { formatTime, getStatusColor } from '../common/util/formatter';
-import { isTopDownIcon, resolveDeviceIconKey } from './core/preloadImages';
+import { isRealisticIcon, isTopDownIcon, resolveDeviceIconKey } from './core/preloadImages';
 import { useAttributePreference } from '../common/util/preferences';
 import { fromMapCoordinates } from './core/mapUtil';
 
@@ -184,6 +184,7 @@ const MapPositionMarkers = ({
     const device = devices[position.deviceId];
     const iconKey = resolveDeviceIconKey(device);
     const rotatable = isTopDownIcon(iconKey);
+    const realistic = isRealisticIcon(iconKey);
 
     let showDirection;
     if (rotatable) {
@@ -204,16 +205,19 @@ const MapPositionMarkers = ({
     const color = showStatus
       ? position.attributes.color || getStatusColor(device.status)
       : 'neutral';
+    const isSelected = position.deviceId === selectedDeviceId;
     const titles = { name: device.name, fixTime: formatTime(position.fixTime, 'seconds') };
     return {
       id: position.id,
       deviceId: position.deviceId,
       latitude: position.latitude,
       longitude: position.longitude,
-      image: `${iconKey}-${color}`,
+      image: realistic && isSelected ? `${iconKey}-${color}-selected` : `${iconKey}-${color}`,
       title: titles[titleField || 'name'],
       rotation: position.course,
       rotateIcon: rotatable,
+      realistic,
+      selected: isSelected,
       direction: showDirection,
     };
   };

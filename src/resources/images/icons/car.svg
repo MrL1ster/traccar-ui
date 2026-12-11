@@ -1,45 +1,84 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <filter id="carShadow" x="8" y="4" width="48" height="58" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.45"/>
+    <filter id="suvShadow3D" x="28" y="4" width="76" height="122" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="3" dy="5" stdDeviation="3.5" flood-color="#020617" flood-opacity="0.45"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#0f172a" flood-opacity="0.32"/>
     </filter>
-    <linearGradient id="carBody" x1="20" y1="8" x2="44" y2="56" gradientUnits="userSpaceOnUse">
+    <linearGradient id="suvBody" x1="44" y1="12" x2="84" y2="116" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="50%" stop-color="#f1f5f9"/>
-      <stop offset="100%" stop-color="#dbeafe"/>
+      <stop offset="38%" stop-color="#f8fafc"/>
+      <stop offset="76%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
     </linearGradient>
-    <linearGradient id="carGlass" x1="22" y1="18" x2="42" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1e293b"/>
+    <linearGradient id="suvRoof" x1="49" y1="50" x2="79" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="suvGlass" x1="47" y1="36" x2="81" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+      <stop offset="22%" stop-color="#1e293b"/>
+      <stop offset="66%" stop-color="#0f172a"/>
       <stop offset="100%" stop-color="#334155"/>
     </linearGradient>
   </defs>
-  <g filter="url(#carShadow)">
+
+  <g filter="url(#suvShadow3D)">
     <!-- Tires -->
-    <rect x="15" y="15" width="4" height="9" rx="2" fill="#1e293b"/>
-    <rect x="45" y="15" width="4" height="9" rx="2" fill="#1e293b"/>
-    <rect x="15" y="41" width="4" height="9" rx="2" fill="#1e293b"/>
-    <rect x="45" y="41" width="4" height="9" rx="2" fill="#1e293b"/>
-    <!-- Main Car Body (pointing North / Up) -->
-    <path d="M22 10C25 7.5 39 7.5 42 10C45.5 13 46.5 18 46.5 25V47C46.5 52.5 44 55.5 39.5 56H24.5C20 55.5 17.5 52.5 17.5 47V25C17.5 18 18.5 13 22 10Z" fill="url(#carBody)" stroke="#64748b" stroke-width="1.5"/>
-    <!-- Side Mirrors -->
-    <path d="M17.5 23L13.5 24.5C13 24.8 13 26.2 14 26.5L17.5 26Z" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
-    <path d="M46.5 23L50.5 24.5C51 24.8 51 26.2 50 26.5L46.5 26Z" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
-    <!-- Hood Crease Lines -->
-    <path d="M23 11.5L24.5 20M41 11.5L39.5 20" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
-    <!-- Front Windshield -->
-    <path d="M21 22.5C24.5 20.5 39.5 20.5 43 22.5L41 29.5C37.5 28.5 26.5 28.5 23 29.5L21 22.5Z" fill="url(#carGlass)"/>
+    <rect x="42.5" y="25" width="4.5" height="14.5" rx="2" fill="#0f172a"/>
+    <rect x="81" y="25" width="4.5" height="14.5" rx="2" fill="#0f172a"/>
+    <rect x="42.5" y="83" width="4.5" height="14.5" rx="2" fill="#0f172a"/>
+    <rect x="81" y="83" width="4.5" height="14.5" rx="2" fill="#0f172a"/>
+
+    <!-- Sleek Modern 4WD SUV Body (Fortuner / Prado proportions) -->
+    <path d="M50 14C55 10.5 73 10.5 78 14C82.5 17.5 84 25 84 36V98C84 108 81 114.2 74.5 115.5H53.5C47 114.2 44 108 44 98V36C44 25 45.5 17.5 50 14Z" fill="url(#suvBody)" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- 3D Side Panel Highlight & Shading -->
+    <path d="M46.5 96V36C46.5 26 47.8 19 51 16.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+    <path d="M79.5 17C82.5 20.5 83.5 27.5 83.5 36V98C83.5 106.5 81 112 76.5 114L79 107V27L79.5 17Z" fill="#64748b" fill-opacity="0.34"/>
+
+    <!-- Aerodynamic Side Mirrors -->
+    <path d="M44 41.5L37.5 44C36.8 44.5 36.9 46.5 38.2 46.9L44 45.8Z" fill="#ffffff" stroke="#475569" stroke-width="1.1"/>
+    <path d="M84 41.5L90.5 44C91.2 44.5 91.1 46.5 89.8 46.9L84 45.8Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.1"/>
+
+    <!-- Sculpted Bonnet Lines & Grille Accent -->
+    <path d="M51 17.5L53.5 35.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M77 17.5L74.5 35.5" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M56 13.8C60 12.6 68 12.6 72 13.8" stroke="#64748b" stroke-width="1.3" stroke-linecap="round"/>
+
+    <!-- Swept Front Windscreen -->
+    <path d="M48.5 39C54 35.5 74 35.5 79.5 39L76.5 52C71.5 50 56.5 50 51.5 52L48.5 39Z" fill="url(#suvGlass)" stroke="#0f172a" stroke-width="1.2"/>
+    <path d="M52 40L59.5 37.5L55.5 50.5L51.8 50L52 40Z" fill="#ffffff" fill-opacity="0.24"/>
+
+    <!-- Slim Side Cabin Windows -->
+    <path d="M46.5 44L50.2 54V94L46.5 101.5V44Z" fill="#1e293b"/>
+    <path d="M81.5 44L77.8 54V94L81.5 101.5V44Z" fill="#0f172a"/>
+
     <!-- Rear Window -->
-    <path d="M23 43.5C26.5 44.2 37.5 44.2 41 43.5L42.5 49.5C39 51 25 51 21.5 49.5L23 43.5Z" fill="url(#carGlass)"/>
-    <!-- Side Windows -->
-    <path d="M19.5 25L21.8 30.5V42L19.5 47V25Z" fill="#334155"/>
-    <path d="M44.5 25L42.2 30.5V42L44.5 47V25Z" fill="#334155"/>
-    <!-- Roof Panel -->
-    <rect x="23" y="29.5" width="18" height="14" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-    <!-- Headlights -->
-    <path d="M20.5 11.5C21.8 10 24.5 9.5 26 10.2L25 12.2C23.2 12 21.5 12.3 20.5 11.5Z" fill="#fef08a"/>
-    <path d="M43.5 11.5C42.2 10 39.5 9.5 38 10.2L39 12.2C40.8 12 42.5 12.3 43.5 11.5Z" fill="#fef08a"/>
-    <!-- Taillights -->
-    <rect x="20.5" y="54" width="6.5" height="2" rx="1" fill="#ef4444"/>
-    <rect x="37" y="54" width="6.5" height="2" rx="1" fill="#ef4444"/>
+    <path d="M51.5 96.5C56.5 98 71.5 98 76.5 96.5L79.5 106.5C74 109.5 54 109.5 48.5 106.5L51.5 96.5Z" fill="url(#suvGlass)" stroke="#0f172a" stroke-width="1"/>
+
+    <!-- Sleek Elevated Roof Panel with Ribs & Roof Rails -->
+    <rect x="50.5" y="51.5" width="27" height="44" rx="5" fill="#0f172a" fill-opacity="0.18" transform="translate(1 1.5)"/>
+    <rect x="50.5" y="51" width="27" height="44" rx="5" fill="url(#suvRoof)" stroke="#94a3b8" stroke-width="1"/>
+    <!-- Roof Structural Ribs -->
+    <line x1="57" y1="56" x2="57" y2="87" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="64" y1="56" x2="64" y2="87" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="71" y1="56" x2="71" y2="87" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- Brushed Silver Roof Rails -->
+    <rect x="51.8" y="54" width="1.8" height="37" rx="0.9" fill="#94a3b8"/>
+    <rect x="74.4" y="54" width="1.8" height="37" rx="0.9" fill="#64748b"/>
+    <!-- Shark-Fin Antenna -->
+    <path d="M64 88.5L65.2 92.8H62.8L64 88.5Z" fill="#64748b"/>
+
+    <!-- Rear Roof Spoiler -->
+    <path d="M51 94H77L78.5 97.5C72.5 99 55.5 99 49.5 97.5L51 94Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>
+
+    <!-- LED Headlights -->
+    <path d="M47.5 18C49.5 15.5 53 14.8 55.8 15.8L54 18.8C51.2 18.6 48.8 19.2 47.5 18Z" fill="#fef08a"/>
+    <path d="M80.5 18C78.5 15.5 75 14.8 72.2 15.8L74 18.8C76.8 18.6 79.2 19.2 80.5 18Z" fill="#fef08a"/>
+
+    <!-- Ruby LED Taillights -->
+    <path d="M47.5 111C50 112.8 54.5 113.5 58 113.5V111H47.5Z" fill="#ef4444"/>
+    <path d="M80.5 111C78 112.8 73.5 113.5 70 113.5V111H80.5Z" fill="#ef4444"/>
   </g>
 </svg>

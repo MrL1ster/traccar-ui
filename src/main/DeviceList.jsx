@@ -7,8 +7,8 @@ import { useAsyncTask } from '../reactHelper';
 import DeviceRow, { shouldShowGroupDivider } from './DeviceRow';
 import fetchOrThrow from '../common/util/fetchOrThrow';
 
-const BASE_ROW_HEIGHT = 48;
-const DIVIDER_EXTRA_HEIGHT = 9;
+const BASE_ROW_HEIGHT = 56;
+const DIVIDER_EXTRA_HEIGHT = 11;
 
 const useStyles = makeStyles()((theme) => ({
   list: {

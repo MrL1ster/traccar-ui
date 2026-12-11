@@ -79,38 +79,67 @@ export const prepareIcon = (background, icon, color) => {
   return context.getImageData(0, 0, canvas.width, canvas.height);
 };
 
-export const prepareTopDownIcon = (background, icon, color) => {
+export const prepareTopDownIcon = (background, icon, color, selected = false) => {
+  const baseSize = 92;
+  const dpr = window.devicePixelRatio || 1;
   const canvas = document.createElement('canvas');
-  canvas.width = background.width * devicePixelRatio;
-  canvas.height = background.height * devicePixelRatio;
-  canvas.style.width = `${background.width}px`;
-  canvas.style.height = `${background.height}px`;
+  canvas.width = baseSize * dpr;
+  canvas.height = baseSize * dpr;
+  canvas.style.width = `${baseSize}px`;
+  canvas.style.height = `${baseSize}px`;
 
   const context = canvas.getContext('2d');
   const centerX = canvas.width / 2;
   const centerY = canvas.height / 2;
-  const haloRadius = canvas.width * 0.36;
+  const outerRadius = canvas.width * (selected ? 0.44 : 0.37);
 
-  // Draw subtle Google Maps-style status halo behind the top-down vehicle
+  // Draw soft ambient radial status glow beneath the 3D vehicle
   context.save();
+  const glow = context.createRadialGradient(
+    centerX,
+    centerY,
+    outerRadius * 0.2,
+    centerX,
+    centerY,
+    outerRadius,
+  );
+  if (selected) {
+    glow.addColorStop(0, 'rgba(204, 119, 34, 0.44)');
+    glow.addColorStop(0.65, 'rgba(224, 131, 40, 0.24)');
+    glow.addColorStop(1, 'rgba(224, 131, 40, 0)');
+  } else {
+    glow.addColorStop(0, 'rgba(18, 18, 18, 0.24)');
+    glow.addColorStop(0.7, 'rgba(18, 18, 18, 0.08)');
+    glow.addColorStop(1, 'rgba(18, 18, 18, 0)');
+  }
+  context.fillStyle = glow;
   context.beginPath();
-  context.arc(centerX, centerY, haloRadius, 0, Math.PI * 2);
-  context.fillStyle = '#ffffff';
-  context.globalAlpha = 0.88;
-  context.shadowColor = 'rgba(15, 23, 42, 0.32)';
-  context.shadowBlur = 4 * devicePixelRatio;
-  context.shadowOffsetY = 1 * devicePixelRatio;
+  context.arc(centerX, centerY, outerRadius, 0, Math.PI * 2);
   context.fill();
-  context.lineWidth = 2.2 * devicePixelRatio;
-  context.strokeStyle = color;
-  context.globalAlpha = 0.95;
+  context.restore();
+
+  // Draw sleek status ground ring
+  context.save();
+  const ringRadius = canvas.width * (selected ? 0.36 : 0.31);
+  context.beginPath();
+  context.arc(centerX, centerY, ringRadius, 0, Math.PI * 2);
+  context.fillStyle = selected ? 'rgba(255, 255, 255, 0.78)' : 'rgba(255, 255, 255, 0.48)';
+  context.shadowColor = 'rgba(0, 0, 0, 0.32)';
+  context.shadowBlur = (selected ? 8 : 5) * dpr;
+  context.shadowOffsetY = 2 * dpr;
+  context.fill();
+  context.lineWidth = (selected ? 2.8 : 2.1) * dpr;
+  context.strokeStyle = selected ? '#cc7722' : color;
+  context.globalAlpha = selected ? 1 : 0.92;
   context.stroke();
   context.restore();
 
   if (icon) {
-    const iconRatio = 0.92;
+    const iconRatio = selected ? 0.96 : 0.9;
     const imageWidth = canvas.width * iconRatio;
     const imageHeight = canvas.height * iconRatio;
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = 'high';
     context.drawImage(
       icon,
       (canvas.width - imageWidth) / 2,

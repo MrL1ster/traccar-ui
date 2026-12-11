@@ -4,37 +4,40 @@ import svgr from 'vite-plugin-svgr';
 import { VitePWA } from 'vite-plugin-pwa';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
-export default defineConfig(() => ({
-  server: {
-    host: '0.0.0.0',
-    port: 3000,
-    allowedHosts: true,
-    proxy: {
-      '/api/socket': {
-        target: 'wss://simulator.traccar.org',
-        ws: true,
-        changeOrigin: true,
-      },
-      '/api': {
-        target: 'https://simulator.traccar.org',
-        changeOrigin: true,
-        cookieDomainRewrite: '',
-        configure: (proxy) => {
-          proxy.on('proxyRes', (proxyRes) => {
-            const setCookie = proxyRes.headers['set-cookie'];
-            if (Array.isArray(setCookie)) {
-              proxyRes.headers['set-cookie'] = setCookie.map((cookie) =>
-                cookie
-                  .replace(/;\s*SameSite=[^;]*/gi, '')
-                  .replace(/;\s*Secure/gi, '')
-                  .concat('; SameSite=None; Secure; Partitioned'),
-              );
-            }
-          });
+export default defineConfig(() => {
+  const apiTarget = process.env.VITE_API_TARGET || 'https://simulator.traccar.org';
+  const wsTarget = apiTarget.replace(/^http/, 'ws');
+  return {
+    server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
+      proxy: {
+        '/api/socket': {
+          target: wsTarget,
+          ws: true,
+          changeOrigin: true,
+        },
+        '/api': {
+          target: apiTarget,
+          changeOrigin: true,
+          cookieDomainRewrite: '',
+          configure: (proxy) => {
+            proxy.on('proxyRes', (proxyRes) => {
+              const setCookie = proxyRes.headers['set-cookie'];
+              if (Array.isArray(setCookie)) {
+                proxyRes.headers['set-cookie'] = setCookie.map((cookie) =>
+                  cookie
+                    .replace(/;\s*SameSite=[^;]*/gi, '')
+                    .replace(/;\s*Secure/gi, '')
+                    .concat('; SameSite=Lax'),
+                );
+              }
+            });
+          },
         },
       },
     },
-  },
   build: {
     outDir: 'build',
     chunkSizeWarningLimit: 1100,
@@ -73,10 +76,11 @@ export default defineConfig(() => ({
         ],
       },
     }),
-    viteStaticCopy({
-      targets: [
-        { src: 'node_modules/@mapbox/mapbox-gl-rtl-text/dist/mapbox-gl-rtl-text.js', dest: '' },
-      ],
-    }),
-  ],
-}));
+      viteStaticCopy({
+        targets: [
+          { src: 'node_modules/@mapbox/mapbox-gl-rtl-text/dist/mapbox-gl-rtl-text.js', dest: '' },
+        ],
+      }),
+    ],
+  };
+});

@@ -4,14 +4,14 @@ import { loadImage, prepareIcon, prepareTopDownIcon } from './mapUtil';
 
 import directionSvg from '../../resources/images/direction.svg';
 import backgroundSvg from '../../resources/images/background.svg';
-import carCustomSvg from '../../resources/images/icons/car.svg';
-import tradieUteSvg from '../../resources/images/icons/tradie-ute.svg';
-import ewpSvg from '../../resources/images/icons/ewp.svg';
-import trailerCustomSvg from '../../resources/images/icons/trailer.svg';
-import machinerySvg from '../../resources/images/icons/machinery.svg';
-import iphoneSvg from '../../resources/images/icons/iphone.svg';
-import ipadSvg from '../../resources/images/icons/ipad.svg';
-import testEquipmentSvg from '../../resources/images/icons/test-equipment.svg';
+import carCustomImg from '../../resources/images/icons/car.svg';
+import tradieUteImg from '../../resources/images/icons/tradie-ute.svg';
+import ewpImg from '../../resources/images/icons/ewp.svg';
+import trailerCustomImg from '../../resources/images/icons/trailer.svg';
+import machineryImg from '../../resources/images/icons/machinery.svg';
+import iphoneImg from '../../resources/images/icons/iphone.svg';
+import ipadImg from '../../resources/images/icons/ipad.svg';
+import testEquipmentImg from '../../resources/images/icons/test-equipment.svg';
 
 import animalSvg from '@material-symbols/svg-600/outlined/pets.svg';
 import bicycleSvg from '@material-symbols/svg-600/outlined/directions_bike.svg';
@@ -56,26 +56,26 @@ export const mapIcons = {
   bicycle: bicycleSvg,
   boat: boatSvg,
   bus: busSvg,
-  car: carCustomSvg,
+  car: carCustomImg,
   camper: camperSvg,
   crane: craneSvg,
   default: defaultSvg,
-  ewp: ewpSvg,
+  ewp: ewpImg,
   finish: finishSvg,
   helicopter: helicopterSvg,
-  ipad: ipadSvg,
-  iphone: iphoneSvg,
-  machinery: machinerySvg,
+  ipad: ipadImg,
+  iphone: iphoneImg,
+  machinery: machineryImg,
   motorcycle: motorcycleSvg,
   person: personSvg,
   plane: planeSvg,
   scooter: scooterSvg,
   ship: shipSvg,
   start: startSvg,
-  testEquipment: testEquipmentSvg,
+  testEquipment: testEquipmentImg,
   tractor: tractorSvg,
-  tradieUte: tradieUteSvg,
-  trailer: trailerCustomSvg,
+  tradieUte: tradieUteImg,
+  trailer: trailerCustomImg,
   train: trainSvg,
   tram: tramSvg,
   truck: truckSvg,
@@ -83,8 +83,19 @@ export const mapIcons = {
 };
 
 const topDownIcons = new Set(['car', 'tradieUte', 'ewp', 'trailer', 'machinery']);
+const realisticIcons = new Set([
+  'car',
+  'tradieUte',
+  'ewp',
+  'trailer',
+  'machinery',
+  'iphone',
+  'ipad',
+  'testEquipment',
+]);
 
 export const isTopDownIcon = (key) => topDownIcons.has(key);
+export const isRealisticIcon = (key) => realisticIcons.has(key);
 
 export const mapIconKey = (category) => {
   if (!category) {
@@ -94,14 +105,22 @@ export const mapIconKey = (category) => {
   switch (normalized.toLowerCase()) {
     case 'iphone':
     case 'iphones':
+    case 'phone':
+    case 'phones':
+    case 'mobile':
+    case 'smartphone':
       return 'iphone';
     case 'ipad':
     case 'ipads':
+    case 'tablet':
+    case 'tablets':
       return 'ipad';
     case 'car':
     case 'offroad':
       return 'car';
     case 'pickup':
+    case 'ute':
+    case 'utes':
     case 'tradieute':
     case 'tradie_ute':
     case 'tradie-ute':
@@ -169,6 +188,9 @@ export const mapImages = {};
 
 const theme = createTheme({
   palette: {
+    info: { main: '#cc7722' },
+    success: { main: '#16a34a' },
+    error: { main: '#bb2222' },
     neutral: { main: grey[500] },
   },
 });
@@ -183,9 +205,26 @@ export default async () => {
       ['info', 'success', 'error', 'neutral'].forEach((color) => {
         results.push(
           loadImage(mapIcons[key]).then((icon) => {
-            mapImages[`${key}-${color}`] = isTopDownIcon(key)
-              ? prepareTopDownIcon(background, icon, theme.palette[color].main)
-              : prepareIcon(background, icon, theme.palette[color].main);
+            if (isRealisticIcon(key)) {
+              mapImages[`${key}-${color}`] = prepareTopDownIcon(
+                background,
+                icon,
+                theme.palette[color].main,
+                false,
+              );
+              mapImages[`${key}-${color}-selected`] = prepareTopDownIcon(
+                background,
+                icon,
+                theme.palette[color].main,
+                true,
+              );
+            } else {
+              mapImages[`${key}-${color}`] = prepareIcon(
+                background,
+                icon,
+                theme.palette[color].main,
+              );
+            }
           }),
         );
       });

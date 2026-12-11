@@ -1,9 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { makeStyles } from 'tss-react/mui';
+import { alpha } from '@mui/material/styles';
 import {
   IconButton,
   Tooltip,
-  Avatar,
   ListItemAvatar,
   ListItemText,
   ListItemButton,
@@ -28,9 +28,9 @@ import {
   formatStatus,
   getStatusColor,
 } from '../common/util/formatter';
-import { speedFromKnots } from '../common/util/converter';
+import { speedFromKnots, speedUnitString } from '../common/util/converter';
 import { useTranslation } from '../common/components/LocalizationProvider';
-import { isTopDownIcon, mapIcons, resolveDeviceIconKey } from '../map/core/preloadImages';
+import { isRealisticIcon, mapIcons, resolveDeviceIconKey } from '../map/core/preloadImages';
 import { useAdministrator } from '../common/util/permissions';
 import EngineIcon from '../resources/images/data/engine.svg?react';
 import { useAttributePreference } from '../common/util/preferences';
@@ -78,88 +78,132 @@ export const shouldShowGroupDivider = (devices, index) => {
   return resolveDeviceIconKey(prev) !== resolveDeviceIconKey(curr);
 };
 
-const useStyles = makeStyles()((theme) => ({
-  rowContainer: {
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  groupDivider: {
-    margin: theme.spacing(0.5, 1.5),
-    borderColor: theme.palette.divider,
-  },
-  rowButton: {
-    flex: 1,
-    minHeight: 0,
-    padding: theme.spacing(0.5, 1.5),
-  },
-  avatarWrapper: {
-    minWidth: 40,
-  },
-  avatar: {
-    width: 32,
-    height: 32,
-  },
-  icon: {
-    width: '20px',
-    height: '20px',
-    filter: 'brightness(0) invert(1)',
-  },
-  topDownIcon: {
-    width: '24px',
-    height: '24px',
-  },
-  text: {
-    margin: 0,
-  },
-  primaryText: {
-    fontSize: '0.875rem',
-    lineHeight: 1.2,
-  },
-  secondaryText: {
-    fontSize: '0.72rem',
-    lineHeight: 1.15,
-  },
-  statusIconButton: {
-    padding: 4,
-  },
-  speedBadge: {
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    lineHeight: 1,
-    marginRight: theme.spacing(0.5),
-    color: theme.palette.text.secondary,
-    whiteSpace: 'nowrap',
-    fontVariantNumeric: 'tabular-nums',
-  },
-  speedUnit: {
-    fontSize: '0.65rem',
-    fontWeight: 400,
-    marginLeft: 2,
-  },
-  speedMoving: {
-    color: theme.palette.text.primary,
-  },
-  batteryText: {
-    fontSize: '0.75rem',
-    fontWeight: 'normal',
-    lineHeight: '0.875rem',
-  },
-  success: {
-    color: theme.palette.success.main,
-  },
-  warning: {
-    color: theme.palette.warning.main,
-  },
-  error: {
-    color: theme.palette.error.main,
-  },
-  neutral: {
-    color: theme.palette.neutral.main,
-  },
-  selected: {
-    backgroundColor: theme.palette.action.selected,
-  },
-}));
+const useStyles = makeStyles()((theme) => {
+  const isDark = theme.palette.mode === 'dark';
+  return {
+    rowContainer: {
+      display: 'flex',
+      flexDirection: 'column',
+      padding: theme.spacing(0, 0.9),
+      boxSizing: 'border-box',
+    },
+    groupDivider: {
+      margin: theme.spacing(0.6, 0.75),
+      borderColor: theme.palette.divider,
+    },
+    rowButton: {
+      flex: 1,
+      minHeight: 0,
+      padding: theme.spacing(0.65, 1),
+      margin: theme.spacing(0.2, 0),
+      borderRadius: 11,
+      position: 'relative',
+      transition: 'background-color 140ms ease, box-shadow 140ms ease',
+      '&:hover': {
+        backgroundColor: isDark ? 'rgba(56, 56, 56, 0.45)' : 'rgba(243, 243, 243, 0.95)',
+      },
+    },
+    selected: {
+      backgroundColor: `${alpha(theme.palette.primary.main, isDark ? 0.2 : 0.11)} !important`,
+      boxShadow: `inset 3px 0 0 ${theme.palette.primary.main}`,
+    },
+    avatarWrapper: {
+      minWidth: 44,
+    },
+    avatarBox: {
+      position: 'relative',
+      width: 36,
+      height: 36,
+      borderRadius: 10,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: isDark ? 'rgba(38, 38, 38, 0.92)' : 'rgba(243, 243, 243, 0.95)',
+      border: `1px solid ${isDark ? 'rgba(188, 188, 188, 0.16)' : 'rgba(26, 26, 26, 0.08)'}`,
+    },
+    statusDot: {
+      position: 'absolute',
+      right: -2,
+      bottom: -2,
+      width: 10,
+      height: 10,
+      borderRadius: '50%',
+      border: `2px solid ${isDark ? '#181818' : '#ffffff'}`,
+    },
+    dotOnline: {
+      backgroundColor: '#22c55e',
+    },
+    dotOffline: {
+      backgroundColor: '#888888',
+    },
+    dotUnknown: {
+      backgroundColor: '#e08328',
+    },
+    icon: {
+      width: 19,
+      height: 19,
+      filter: isDark ? 'brightness(0) invert(1)' : 'none',
+      opacity: 0.78,
+    },
+    topDownIcon: {
+      width: 30,
+      height: 30,
+      objectFit: 'contain',
+    },
+    text: {
+      margin: 0,
+      marginRight: theme.spacing(0.5),
+    },
+    primaryText: {
+      fontSize: '0.84rem',
+      fontWeight: 600,
+      lineHeight: 1.25,
+      letterSpacing: '-0.01em',
+    },
+    secondaryText: {
+      fontSize: '0.71rem',
+      lineHeight: 1.25,
+      marginTop: 1,
+    },
+    statusIconButton: {
+      padding: 3,
+    },
+    speedPill: {
+      fontSize: '0.7rem',
+      fontWeight: 700,
+      lineHeight: 1,
+      padding: '4px 7px',
+      borderRadius: 999,
+      marginRight: theme.spacing(0.45),
+      color: theme.palette.text.secondary,
+      backgroundColor: isDark ? 'rgba(38, 38, 38, 0.9)' : 'rgba(243, 243, 243, 0.95)',
+      whiteSpace: 'nowrap',
+      fontVariantNumeric: 'tabular-nums',
+    },
+    speedUnit: {
+      fontSize: '0.62rem',
+      fontWeight: 500,
+      marginLeft: 2,
+      opacity: 0.85,
+    },
+    speedMoving: {
+      backgroundColor: alpha('#10b981', isDark ? 0.22 : 0.14),
+      color: isDark ? '#34d399' : '#047857',
+    },
+    success: {
+      color: theme.palette.success.main,
+    },
+    warning: {
+      color: theme.palette.warning.main,
+    },
+    error: {
+      color: theme.palette.error.main,
+    },
+    neutral: {
+      color: theme.palette.neutral.main,
+    },
+  };
+});
 
 const DeviceRow = ({ devices, index, style }) => {
   const { classes, cx } = useStyles();
@@ -196,10 +240,15 @@ const DeviceRow = ({ devices, index, style }) => {
   const primaryValue = resolveFieldValue(devicePrimary);
   const secondaryValue = resolveFieldValue(deviceSecondary);
 
+  const speedValue =
+    position && position.speed != null
+      ? Math.round(speedFromKnots(position.speed, speedUnit))
+      : null;
+
   const secondaryText = () => {
     let status;
     if (item.status === 'online') {
-      status = formatStatus(item.status, t);
+      status = speedValue > 2 ? 'Moving' : formatStatus(item.status, t);
     } else {
       const lastOnline = item.lastUpdate || position?.fixTime || position?.serverTime;
       status = formatTimePassed(lastOnline) || formatStatus(item.status, t);
@@ -217,10 +266,12 @@ const DeviceRow = ({ devices, index, style }) => {
     );
   };
 
-  const speedValue =
-    position && position.speed != null
-      ? Math.round(speedFromKnots(position.speed, speedUnit))
-      : null;
+  const dotClass =
+    item.status === 'online'
+      ? classes.dotOnline
+      : item.status === 'unknown'
+        ? classes.dotUnknown
+        : classes.dotOffline;
 
   return (
     <div style={style} className={classes.rowContainer}>
@@ -233,13 +284,14 @@ const DeviceRow = ({ devices, index, style }) => {
         className={cx(classes.rowButton, selectedDeviceId === item.id && classes.selected)}
       >
         <ListItemAvatar className={classes.avatarWrapper}>
-          <Avatar className={classes.avatar}>
+          <div className={classes.avatarBox}>
             <img
-              className={isTopDownIcon(iconKey) ? classes.topDownIcon : classes.icon}
+              className={isRealisticIcon(iconKey) ? classes.topDownIcon : classes.icon}
               src={mapIcons[iconKey]}
               alt=""
             />
-          </Avatar>
+            <span className={cx(classes.statusDot, dotClass)} />
+          </div>
         </ListItemAvatar>
         <ListItemText
           className={classes.text}
@@ -267,9 +319,9 @@ const DeviceRow = ({ devices, index, style }) => {
               <Tooltip
                 title={`${t('positionSpeed')}: ${formatSpeed(position.speed, speedUnit, t)}`}
               >
-                <span className={cx(classes.speedBadge, speedValue > 0 && classes.speedMoving)}>
+                <span className={cx(classes.speedPill, speedValue > 2 && classes.speedMoving)}>
                   {speedValue}
-                  <span className={classes.speedUnit}>km/h</span>
+                  <span className={classes.speedUnit}>{speedUnitString(speedUnit, t)}</span>
                 </span>
               </Tooltip>
             )}
@@ -279,9 +331,9 @@ const DeviceRow = ({ devices, index, style }) => {
               >
                 <IconButton size="small" className={classes.statusIconButton}>
                   {position.attributes.ignition ? (
-                    <EngineIcon width={18} height={18} className={classes.success} />
+                    <EngineIcon width={17} height={17} className={classes.success} />
                   ) : (
-                    <EngineIcon width={18} height={18} className={classes.neutral} />
+                    <EngineIcon width={17} height={17} className={classes.neutral} />
                   )}
                 </IconButton>
               </Tooltip>

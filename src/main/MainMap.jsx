@@ -21,7 +21,13 @@ import MapRuler from '../map/control/MapRuler';
 import MapNotification from '../map/control/MapNotification';
 import useFeatures from '../common/util/useFeatures';
 
-const MainMap = ({ filteredPositions, selectedPosition, onEventsClick }) => {
+const MainMap = ({
+  filteredPositions,
+  selectedPosition,
+  onEventsClick,
+  historyRange,
+  fitRouteTrigger,
+}) => {
   const theme = useTheme();
   const dispatch = useDispatch();
 
@@ -47,7 +53,7 @@ const MainMap = ({ filteredPositions, selectedPosition, onEventsClick }) => {
         <MapGeofence />
         <MapAccuracy positions={filteredPositions} />
         <MapLiveRoutes deviceIds={filteredPositions.map((p) => p.deviceId)} />
-        <MapSelectedDeviceRoute />
+        <MapSelectedDeviceRoute historyRange={historyRange} fitRouteTrigger={fitRouteTrigger} />
         <PoiMap />
         <MapPositionMarkers
           positions={filteredPositions}

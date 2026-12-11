@@ -6,6 +6,7 @@ import { Protocol } from 'pmtiles';
 import { useRef, useLayoutEffect, useEffect, useState, useMemo } from 'react';
 import { useTheme } from '@mui/material';
 import MapSwitcher from '../control/MapSwitcher';
+import Map3DControl from '../control/Map3DControl';
 import { useAttributePreference, usePreference } from '../../common/util/preferences';
 import usePersistedState from '../../common/util/usePersistedState';
 import { mapImages } from './preloadImages';
@@ -149,6 +150,7 @@ const MapView = ({ children }) => {
   return (
     <div style={{ width: '100%', height: '100%' }} ref={containerRef}>
       <MapSwitcher styles={styles} selectedId={selectedStyleId} onSelect={setSelectedStyleId} />
+      <Map3DControl />
       {mapReady && children}
     </div>
   );

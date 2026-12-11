@@ -37,6 +37,15 @@ const MapMarkers = ({ markers, showTitles, cluster, direction, onClick, disabled
     map.easeTo({ center: feature.geometry.coordinates, zoom });
   }, []);
 
+  const iconSizeExpression = [
+    'case',
+    ['all', ['boolean', ['get', 'realistic'], false], ['boolean', ['get', 'selected'], false]],
+    iconScale * 0.94,
+    ['boolean', ['get', 'realistic'], false],
+    iconScale * 0.82,
+    iconScale,
+  ];
+
   const layers = [
     {
       type: 'symbol',
@@ -44,7 +53,7 @@ const MapMarkers = ({ markers, showTitles, cluster, direction, onClick, disabled
       layout: showTitles
         ? {
             'icon-image': '{image}',
-            'icon-size': iconScale,
+            'icon-size': iconSizeExpression,
             'icon-allow-overlap': true,
             'icon-rotate': [
               'case',
@@ -53,10 +62,11 @@ const MapMarkers = ({ markers, showTitles, cluster, direction, onClick, disabled
               0,
             ],
             'icon-rotation-alignment': 'map',
+            'icon-pitch-alignment': 'map',
             'text-field': '{title}',
             'text-allow-overlap': true,
             'text-anchor': 'bottom',
-            'text-offset': [0, -2 * iconScale],
+            'text-offset': [0, -2.5 * iconScale],
             'text-font': findFonts(map),
             'text-size': 12,
             'text-rotation-alignment': 'viewport',
@@ -64,7 +74,7 @@ const MapMarkers = ({ markers, showTitles, cluster, direction, onClick, disabled
           }
         : {
             'icon-image': '{image}',
-            'icon-size': iconScale,
+            'icon-size': iconSizeExpression,
             'icon-allow-overlap': true,
             'icon-rotate': [
               'case',
@@ -73,9 +83,19 @@ const MapMarkers = ({ markers, showTitles, cluster, direction, onClick, disabled
               0,
             ],
             'icon-rotation-alignment': 'map',
+            'icon-pitch-alignment': 'map',
             'symbol-sort-key': ['get', 'id'],
           },
-      ...(showTitles ? { paint: { 'text-halo-color': 'white', 'text-halo-width': 1 } } : {}),
+      ...(showTitles
+        ? {
+            paint: {
+              'text-color': '#0f172a',
+              'text-halo-color': 'rgba(255, 255, 255, 0.94)',
+              'text-halo-width': 2,
+              'text-halo-blur': 0.4,
+            },
+          }
+        : {}),
       ...(onClick
         ? { on: { mouseenter: onMouseEnter, mouseleave: onMouseLeave, click: onMarkerClick } }
         : {}),
@@ -129,6 +149,8 @@ const MapMarkers = ({ markers, showTitles, cluster, direction, onClick, disabled
           title,
           rotation,
           rotateIcon,
+          realistic,
+          selected,
           direction: showDirection,
           ...rest
         }) => ({
@@ -143,6 +165,8 @@ const MapMarkers = ({ markers, showTitles, cluster, direction, onClick, disabled
             title: title || '',
             rotation: rotation || 0,
             rotateIcon: Boolean(rotateIcon),
+            realistic: Boolean(realistic),
+            selected: Boolean(selected),
             direction: showDirection || false,
           },
         }),

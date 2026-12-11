@@ -30,6 +30,10 @@ const AppThemeProvider = ({ children }) => {
   const themeInstance = theme(server, darkMode, direction);
 
   useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+  }, [darkMode]);
+
+  useEffect(() => {
     if (server?.attributes?.title) {
       document.title = server.attributes.title;
     }
@@ -49,4 +53,3 @@ const AppThemeProvider = ({ children }) => {
 };
 
 export default AppThemeProvider;
-

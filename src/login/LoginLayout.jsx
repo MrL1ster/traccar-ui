@@ -12,7 +12,8 @@ const useStyles = makeStyles()((theme) => ({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    background: theme.palette.primary.main,
+    background: 'linear-gradient(155deg, #181818 0%, #2a1810 55%, #5c1818 100%)',
+    borderRight: '3px solid #cc7722',
     paddingBottom: theme.spacing(5),
     width: theme.dimensions.sidebarWidth,
     [theme.breakpoints.down('lg')]: {

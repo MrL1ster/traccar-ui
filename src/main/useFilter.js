@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 import { resolveDeviceIconKey } from '../map/core/preloadImages';
+import { isPhoneOrTabletDevice } from '../common/util/deviceVisibility';
 
 const ICON_SORT_ORDER = {
   car: 1,
@@ -49,6 +50,7 @@ export default (
   filter,
   filterSort,
   filterMap,
+  showPhonesAndTablets,
   positions,
   setFilteredDevices,
   setFilteredPositions,
@@ -57,6 +59,9 @@ export default (
   const devices = useSelector((state) => state.devices.items);
 
   useEffect(() => {
+    const isDeviceAllowed = (device) =>
+      Boolean(device) && (showPhonesAndTablets || !isPhoneOrTabletDevice(device, groups));
+
     const deviceGroups = (device) => {
       const groupIds = [];
       let { groupId } = device;
@@ -68,6 +73,7 @@ export default (
     };
 
     const filtered = Object.values(devices)
+      .filter(isDeviceAllowed)
       .filter((device) => !filter.statuses.length || filter.statuses.includes(device.status))
       .filter(
         (device) =>
@@ -119,13 +125,16 @@ export default (
     setFilteredPositions(
       filterMap
         ? filtered.map((device) => positions[device.id]).filter(Boolean)
-        : Object.values(positions),
+        : Object.values(positions).filter((position) =>
+            isDeviceAllowed(devices[position.deviceId]),
+          ),
     );
   }, [
     keyword,
     filter,
     filterSort,
     filterMap,
+    showPhonesAndTablets,
     groups,
     devices,
     positions,

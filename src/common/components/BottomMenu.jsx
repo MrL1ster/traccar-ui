@@ -21,7 +21,7 @@ import { useTranslation } from './LocalizationProvider';
 import { useRestriction } from '../util/permissions';
 import { nativePostMessage } from './NativeInterface';
 
-const BottomMenu = () => {
+const BottomMenu = ({ embedded = false }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
@@ -124,8 +124,23 @@ const BottomMenu = () => {
   };
 
   return (
-    <Paper square elevation={3}>
-      <BottomNavigation value={currentSelection()} onChange={handleSelection} showLabels>
+    <Paper
+      square
+      elevation={embedded ? 0 : 3}
+      sx={embedded ? { backgroundColor: 'transparent', backgroundImage: 'none' } : undefined}
+    >
+      <BottomNavigation
+        value={currentSelection()}
+        onChange={handleSelection}
+        showLabels
+        sx={{
+          backgroundColor: embedded ? 'transparent' : undefined,
+          '& .MuiBottomNavigationAction-label': {
+            fontSize: '0.7rem',
+            fontWeight: 600,
+          },
+        }}
+      >
         <BottomNavigationAction
           label={t('mapTitle')}
           icon={

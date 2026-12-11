@@ -1,3 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor">
-  <path d="M210-40q-39.46 0-67.23-27.77Q115-95.54 115-135v-690q0-39.46 27.77-67.23Q170.54-920 210-920h540q39.46 0 67.23 27.77Q845-864.46 845-825v690q0 39.46-27.77 67.23Q789.46-40 750-40H210Zm0-75h540q8.46 0 14.23-5.77Q770-126.54 770-135v-690q0-8.46-5.77-14.23Q758.46-845 750-845H210q-8.46 0-14.23 5.77Q190-833.46 190-825v690q0 8.46 5.77 14.23Q201.54-115 210-115Zm270-680q14 0 24-10t10-24q0-14-10-24t-24-10q-14 0-24 10t-10 24q0 14 10 24t24 10Zm-80 640h160v-30H400v30Z"/>
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="ipadShadow" x="18" y="6" width="94" height="118" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="3" dy="5" stdDeviation="3.5" flood-color="#020617" flood-opacity="0.42"/>
+    </filter>
+    <linearGradient id="ipadFrame" x1="27" y1="14" x2="101" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="ipadScreen" x1="32" y1="19" x2="96" y2="109" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="48%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#ipadShadow)">
+    <!-- Slim Aluminum Tablet Outer Frame -->
+    <rect x="27" y="14" width="74" height="100" rx="8.5" fill="url(#ipadFrame)" stroke="#1e293b" stroke-width="1.6"/>
+    <!-- Dark Glass Bezel + Display -->
+    <rect x="30.5" y="17.5" width="67" height="93" rx="6" fill="#090d16"/>
+    <rect x="33.5" y="21" width="61" height="86" rx="3.5" fill="url(#ipadScreen)"/>
+    <!-- Diagonal Specular Screen Sheen -->
+    <path d="M34 22H76L56 106H34V22Z" fill="#38bdf8" fill-opacity="0.1"/>
+    <!-- Front Camera Dot -->
+    <circle cx="64" cy="19.3" r="1.2" fill="#334155"/>
+    <!-- Bottom Home Indicator -->
+    <rect x="52" y="102.5" width="24" height="2" rx="1" fill="#94a3b8" fill-opacity="0.5"/>
+  </g>
 </svg>
